@@ -1,0 +1,34 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Python Application",
+			"type": "shell",
+			"command": "python",
+			"args": [
+				"app.py"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"echo": true,
+				"reveal": "always",
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Python Application",
+			"type": "shell",
+			"command": "python3",
+			"args": [
+				"app.py"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}
