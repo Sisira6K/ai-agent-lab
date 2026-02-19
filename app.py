@@ -37,6 +37,34 @@ def reverse_string(input: str) -> str:
     """
     return input[::-1]
 
+def weather_tool(input: str) -> str:
+    """
+    Returns weather information for a given date.
+
+    Args:
+        input (str): The date in the format "YYYY-MM-DD".
+
+    Returns:
+        str: Weather information for the given date.
+             - "Sunny, 72°F" if the date matches today's date.
+             - "Rainy, 55°F" for all other dates.
+
+    Raises:
+        ValueError: If the input date format is invalid.
+    """
+    try:
+        # Parse the input date
+        input_date = datetime.strptime(input, "%Y-%m-%d").strftime("%Y-%m-%d")
+        today_date = datetime.now().strftime("%Y-%m-%d")
+
+        # Return weather based on the date
+        if input_date == today_date:
+            return "Sunny, 72°F"
+        else:
+            return "Rainy, 55°F"
+    except ValueError:
+        raise ValueError("Invalid date format. Please use 'YYYY-MM-DD'.")
+
 
 # ----------------------
 # Main Function
@@ -76,6 +104,11 @@ def main():
             description="A tool to fetch the current date and time. Use this tool whenever the current time is needed."
         ),
         Tool(
+            name="get_weather",
+            func=weather_tool,
+            description="A tool to fetch weather information for a given date. Accepts a date parameter formatted as 'YYYY-MM-DD'."
+        ),
+        Tool(
             name="reverse_string",
             func=reverse_string,
             description="Reverses a string. Input should be a single string."
@@ -99,7 +132,8 @@ def main():
     test_queries = [
         "What time is it right now?",
         "What is 25 * 4 + 10?",
-        "Reverse the string 'Hello World'"
+        "Reverse the string 'Hello World'",
+        "Weather today"
     ]
 
     print("\n📝 Running example queries:\n")
@@ -117,6 +151,27 @@ def main():
             print(f"✅ Result: {response.content}\n")
         except Exception as e:
             print(f"❌ Error: {str(e)}\n")
+
+    # Define a test query that requires two function calls
+    query = "What's the weather like today?"
+
+    print("Running test query:\n")
+    print(f"📝 Query: {query}")
+    print("─" * 50)
+    try:
+        # Step 1: Call get_current_time to get today's date
+        today_date = get_current_time("")
+        print(f"✅ Current Date: {today_date}")
+
+        # Step 2: Call get_weather with today's date
+        weather_info = weather_tool(today_date.split(" ")[0])  # Extract only the date part
+        print(f"✅ Weather Info: {weather_info}")
+
+        # Combine both pieces of information
+        result = f"Today's date is {today_date}, and the weather is {weather_info}."
+        print(f"✅ Result: {result}\n")
+    except Exception as e:
+        print(f"❌ Error: {str(e)}\n")
 
     print("🎉 Agent demo complete!")
 
